@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tripsplit
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_FILE
+        value: ./data/tripsplit.sqlite
+    # Note: Render Free tier does not support persistent disks.
+    # For persistent storage across restarts/deploys, upgrade to plan: starter
+    # and uncomment the disk block below + point DATA_FILE to /var/data/tripsplit.sqlite:
+    # disk:
+    #   name: tripsplit-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

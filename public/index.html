@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Plan a multi-stop trip together and settle shared expenses fairly with zero awkward maths.">
+  <title>TripSplit — every stop, settled.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2318745e'/%3E%3Cpath d='M6 23.5 13.4 8l5.1 10.2 2.2-4.4L26 25' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='24' r='2.3' fill='%23efc45f'/%3E%3Ccircle cx='26' cy='25' r='2.3' fill='%23efc45f'/%3E%3Ccircle cx='13.4' cy='8' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Trip navigation">
+      <a class="brand" href="#overview" data-tab="overview">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 23.5 13.4 8l5.1 10.2 2.2-4.4L26 25"/>
+            <circle cx="6" cy="24" r="2.5"/>
+            <circle cx="26" cy="25" r="2.5"/>
+            <circle cx="13.4" cy="8" r="2.3"/>
+          </svg>
+        </span>
+        <span>trip<span class="brand-strong">split</span></span>
+      </a>
+
+      <div class="side-label">YOUR TRIP</div>
+      <button class="trip-picker" id="tripPicker" type="button" title="Switch or create a trip">
+        <span class="trip-thumb" id="sideTripThumb">DU</span>
+        <span class="trip-picker-text">
+          <b id="sideTripName">Rajasthan road trip</b>
+          <small id="sideTripMeta">4 legs · INR</small>
+        </span>
+        <span class="chevron" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+
+      <nav class="nav-group" aria-label="Primary views">
+        <button class="nav-item active" data-tab="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-tab="route" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          </span>
+          <span>Route plan</span>
+          <span class="nav-count" id="stopCount">5</span>
+        </button>
+        <button class="nav-item" data-tab="expenses" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2Z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+          </span>
+          <span>Expenses</span>
+          <span class="nav-count" id="expenseCount">4</span>
+        </button>
+        <button class="nav-item" data-tab="settlement" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          </span>
+          <span>Settlement</span>
+          <span class="nav-count" id="settleCount">0</span>
+        </button>
+      </nav>
+
+      <div class="side-divider"></div>
+      <div class="side-label side-label-row">
+        <span>TRAVEL CREW</span>
+        <button class="tiny-plus" id="inviteTop" type="button" title="Add or invite traveller" aria-label="Add or invite traveller">＋</button>
+      </div>
+      <div class="crew-list" id="crewList"></div>
+      <button class="invite-link" id="inviteButton" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        <span>Invite or add crew</span>
+      </button>
+
+      <div class="sidebar-bottom">
+        <button class="sync-status" id="syncRefreshBtn" type="button" title="Click to sync latest trip changes">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Synced just now</span>
+        </button>
+        <button class="profile-button" id="profileButton" type="button" title="Preview trip as another member">
+          <span class="avatar av-a" id="profileAvatar">AS</span>
+          <span>
+            <b id="profileName">Aman Sharma</b>
+            <small id="profileRole">Trip admin · switch view</small>
+          </span>
+          <span class="dots" aria-hidden="true">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">My trips <span>›</span> <b id="crumbName">Rajasthan road trip</b></div>
+        <div class="top-actions">
+          <span class="live-pill" id="livePill"><i></i> Live trip</span>
+          <button class="icon-button" id="shareButton" type="button" title="Share invite code" aria-label="Share invite code">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button class="icon-button notification" id="notifButton" type="button" title="Trip activity & updates" aria-label="Trip activity and updates">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <i id="notifDot"></i>
+          </button>
+          <button class="avatar av-a top-avatar" id="topAvatarBtn" type="button" title="Switch active member view">AS</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview"><div class="loading-screen"><div class="skeleton"></div></div></section>
+        <section class="view" id="view-route"></section>
+        <section class="view" id="view-expenses"></section>
+        <section class="view" id="view-settlement"></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+  <dialog class="modal" id="modal">
+    <div class="modal-inner">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </dialog>
+
+  <script src="/settlement.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

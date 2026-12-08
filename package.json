@@ -1,0 +1,17 @@
+{
+  "name": "tripsplit",
+  "version": "2.1.0",
+  "private": true,
+  "description": "A collaborative multi-stop trip planner with arrival-aware splits and minimum-transfer settlement.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
