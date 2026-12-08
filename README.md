@@ -6,7 +6,7 @@ A collaborative, mobile-first group trip planner: multi-stop routes with per-leg
 
 > Built for GDG IIT Patna × Hack2Skill — *TripSplit* problem statement.
 
-- **Live site:** `<add your deployed URL here after deploying on Render>`
+- **Live site:** https://tripsplit-8eo4.onrender.com
 - **GitHub:** https://github.com/sudhanshubajpai167-tech/TripSplit
 
 ---
